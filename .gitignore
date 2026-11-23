@@ -1,8 +1,5 @@
 .vercel
 node_modules/
-.env
-.env.local
-.env.production
 dist/
 build/
 coverage/
@@ -12,3 +9,4 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 scripts/cloudinary-migration-report-*.json
+config.bat
