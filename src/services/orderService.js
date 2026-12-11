@@ -359,6 +359,12 @@ async function updateOrderStatus(id, input) {
   return updatedOrder;
 }
 
+async function deleteOrder(id) {
+  const order = await Order.findByIdAndDelete(id);
+  if (!order) throw new NotFoundError("Order not found");
+  return { id };
+}
+
 async function assertOrderBelongsToUser(orderId, userId) {
   const order = await Order.findById(orderId);
   if (!order) throw new NotFoundError("Order not found");
@@ -380,5 +386,6 @@ module.exports = {
   listAdminOrders,
   getAdminOrderById,
   updateOrderStatus,
+  deleteOrder,
   assertOrderBelongsToUser,
 };
