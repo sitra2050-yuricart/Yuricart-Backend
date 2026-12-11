@@ -1,5 +1,6 @@
 const {
   createOrder,
+  deleteOrder,
   findOrdersByEmail,
   getAdminOrderById,
   getUserOrders,
@@ -72,6 +73,11 @@ const patchAdminOrder = asyncHandler(async (req, res) => {
   sendSuccess(res, order);
 });
 
+const deleteAdminOrder = asyncHandler(async (req, res) => {
+  const result = await deleteOrder(req.params.id);
+  sendSuccess(res, result);
+});
+
 module.exports = {
   createPublicOrder,
   trackPublicOrder,
@@ -80,4 +86,5 @@ module.exports = {
   getAdminOrders,
   getAdminOrder,
   patchAdminOrder,
+  deleteAdminOrder,
 };

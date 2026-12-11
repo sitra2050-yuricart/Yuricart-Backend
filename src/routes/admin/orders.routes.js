@@ -1,5 +1,6 @@
 const { Router } = require("express");
 const {
+  deleteAdminOrder,
   getAdminOrder,
   getAdminOrders,
   patchAdminOrder,
@@ -24,5 +25,6 @@ router.patch(
   validateBody(updateOrderStatusSchema),
   patchAdminOrder,
 );
+router.delete("/:id", validateParams(idParamSchema), deleteAdminOrder);
 
 module.exports = router;
